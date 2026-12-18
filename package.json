@@ -1,0 +1,22 @@
+{
+  "name": "fmm-plugin-fritzbox",
+  "version": "1.0.0",
+  "description": "Cuts the internet for chosen devices on your UniFi network while Five More Minutes has the computer locked.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "doctor": "node src/main.js --check",
+    "release": "node src/main.js --release",
+    "test": "node --test \"test/*.test.js\"",
+    "check": "tsc --noEmit -p jsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

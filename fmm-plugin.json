@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "fritzbox",
+  "name": "FRITZ!Box Internet Blocker",
+  "description": "Cuts the internet for the devices you choose on your FRITZ!Box network, such as an iPad or a games console, when Five More Minutes locks the computer. Lets them back online the moment time is given.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Five More Minutes",
+    "url": "https://github.com/five-more-minutes"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Five-More-Minutes-App/fmm-plugin-fritzbox",
+  "documentation": "https://github.com/Five-More-Minutes-App/fmm-plugin-fritzbox#readme",
+  "icon": "icon.png",
+  "categories": [
+    "network"
+  ],
+  "platform": "Home Hub or Docker",
+  "requiresHub": true,
+  "permissions": [
+    {
+      "scope": "state:read",
+      "reason": "Sees when the computer is locked or has a timer running, so it knows when to block. It cannot start, change or stop anything."
+    }
+  ],
+  "install": {
+    "steps": [
+      {
+        "title": "Allow apps on the FRITZ!Box",
+        "text": "In your FRITZ!Box (http://fritz.box), open Home Network → Network → Network Settings and switch on \"Allow access for applications\". The README shows where, step by step.",
+        "link": {
+          "label": "Step by step",
+          "url": "https://github.com/Five-More-Minutes-App/fmm-plugin-fritzbox#1-allow-apps-on-the-fritzbox"
+        }
+      },
+      {
+        "title": "Make a FRITZ!Box user for it",
+        "text": "Under System → FRITZ!Box Users, add a user called fmm-plugin with a long password, the right \"FRITZ!Box settings\" and no access from the internet. Use it only for this plugin.",
+        "link": {
+          "label": "How to make the user",
+          "url": "https://github.com/Five-More-Minutes-App/fmm-plugin-fritzbox#2-make-a-fritzbox-user-for-it"
+        }
+      },
+      {
+        "title": "Get the plugin",
+        "text": "On a computer that is always on and on the same network as Five More Minutes (a NAS or a Raspberry Pi is ideal), download the plugin. It needs Docker.",
+        "code": "git clone https://github.com/Five-More-Minutes-App/fmm-plugin-fritzbox\ncd fmm-plugin-fritzbox\ncp .env.example .env"
+      },
+      {
+        "title": "Tell it about Five More Minutes and the FRITZ!Box",
+        "text": "Open the file called .env and fill it in. The first two lines are already right for this computer. Make the admin token with: node -e \"console.log(require('crypto').randomBytes(18).toString('base64url'))\"",
+        "code": "FMM_URL={{FMM_URL}}\nFMM_API_KEY={{API_KEY}}\nFRITZBOX_URL=https://192.168.178.1\nFRITZBOX_USERNAME=fmm-plugin\nFRITZBOX_PASSWORD=the-password-of-that-user\nADMIN_TOKEN=a-long-random-password-for-the-settings-page"
+      },
+      {
+        "title": "Check it, then start it",
+        "text": "The check says what is wrong, if anything. If it shows a certificate fingerprint, follow the instructions in the README under Trusting the certificate.",
+        "code": "docker compose run --rm fritzbox node src/main.js --check\ndocker compose up -d"
+      },
+      {
+        "title": "Choose the devices",
+        "text": "Open the plugin's settings page in your browser, sign in with the admin token, tick the devices to block, and press Save. The page is on port 8099 of the computer the plugin runs on.",
+        "link": {
+          "label": "Where is the settings page?",
+          "url": "https://github.com/Five-More-Minutes-App/fmm-plugin-fritzbox#6-choose-the-devices"
+        }
+      }
+    ]
+  },
+  "compatibility": {
+    "apiVersion": 1
+  }
+}
