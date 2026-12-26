@@ -1,5 +1,5 @@
 # The plugin has no dependencies to install: it is Node and nothing else.
-FROM node:25-alpine
+FROM node:26-alpine
 
 # NODE_USE_ENV_PROXY: Node's own fetch goes through HTTPS_PROXY when one is set. The Home Hub sets one for every plugin: it
 # is a plugin's only way out. Without a proxy set it changes nothing.
